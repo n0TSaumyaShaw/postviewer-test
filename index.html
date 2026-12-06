@@ -1,13 +1,25 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Postviewer Test</title>
 </head>
+
 <body>
     <h1>Bot reached my webpage!</h1>
+    <p>This is a browser execution test.</p>
+
     <script>
-        fetch("YOUR_WEBHOOK_URL?test=postviewer")
-            .catch(console.error);
+        fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=postviewer")
+            .then(response => {
+                console.log("Webhook request sent");
+            })
+            .catch(error => {
+                console.error("Webhook request failed:", error);
+            });
     </script>
 </body>
 </html>
+```
